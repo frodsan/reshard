@@ -2,9 +2,8 @@ mod shard;
 
 use clap::{Parser, Subcommand};
 
-/// Move rows between database shards.
 #[derive(Parser)]
-#[command(version, about)]
+#[command(version, about = "Move rows between database shards")]
 struct Cli {
     #[command(subcommand)]
     command: Command,
@@ -12,16 +11,13 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    /// Show which keys would move when the shard count changes.
+    #[command(about = "Show which keys move when the shard count changes")]
     Plan {
-        /// Current number of shards.
-        #[arg(long)]
+        #[arg(long, help = "Current number of shards")]
         from: u32,
-        /// Target number of shards.
-        #[arg(long)]
+        #[arg(long, help = "Target number of shards")]
         to: u32,
-        /// Simulate keys 0..keys.
-        #[arg(long, default_value_t = 1000)]
+        #[arg(long, default_value_t = 1000, help = "Number of keys to simulate")]
         keys: u64,
     },
 }

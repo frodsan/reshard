@@ -1,4 +1,3 @@
-/// One key that has to move from one shard to another.
 #[derive(Debug, PartialEq)]
 pub struct Move {
     pub key: u64,
@@ -6,13 +5,10 @@ pub struct Move {
     pub to: u32,
 }
 
-/// Return the shard index (0..shard_count) for `key`.
 pub fn shard_for(key: u64, shard_count: u32) -> u32 {
     (key % shard_count as u64) as u32
 }
 
-/// Return one `Move` for every key whose shard changes
-/// when the shard count goes from `from` to `to`.
 pub fn build_plan(keys: &[u64], from: u32, to: u32) -> Vec<Move> {
     let mut moves = Vec::new();
 
