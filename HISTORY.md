@@ -4,7 +4,7 @@
 
 - Variables are read-only unless declared with `let mut`.
 - `Vec<T>` is Ruby's `Array`: `vec![1, 2]`, `v.push(3)`, `v.len()`, and `for n in &v` to loop without giving up the vector.
-- An array `[T; N]` has a fixed size, a `Vec<T>` grows, and a slice `&[T]` borrows either one, so take `&[T]` as a parameter.
+- An array `[T; N]` has a fixed size and a `Vec<T>` grows. A function that reads a list should take a slice `&[T]`, because it accepts both.
 - Rust never mixes number types, so cast with `as`, like `key % count as u64`, and cast to the bigger type first because that never loses data.
 - Consistent hashing moves only the keys a new shard needs. Modulo moves almost all of them.
 - Jump hash pictures adding shards one at a time, rolls a dice seeded with the key, and jumps to the next shard count where the key moves: `j = (b + 1) / r`.
