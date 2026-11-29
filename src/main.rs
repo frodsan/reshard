@@ -30,11 +30,8 @@ fn main() {
             let all_keys: Vec<u64> = (0..keys).collect();
             let moves = shard::build_plan(&all_keys, from, to);
             println!(
-                "{} of {} keys move going from {} to {} shards",
-                moves.len(),
-                keys,
-                from,
-                to
+                "{} of {keys} keys move going from {from} to {to} shards",
+                moves.len()
             );
         }
     }

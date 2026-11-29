@@ -9,7 +9,7 @@ pub fn shard_for(mut key: u64, shard_count: u32) -> u32 {
     let mut b: i64 = -1;
     let mut j: i64 = 0;
 
-    while j < shard_count as i64 {
+    while j < i64::from(shard_count) {
         b = j;
         key = next_random(key);
         j = ((b + 1) as f64 / to_random_fraction(key)) as i64;
@@ -18,7 +18,7 @@ pub fn shard_for(mut key: u64, shard_count: u32) -> u32 {
     b as u32
 }
 
-const RANDOM_MULTIPLIER: u64 = 2862933555777941757;
+const RANDOM_MULTIPLIER: u64 = 2_862_933_555_777_941_757;
 
 fn next_random(seed: u64) -> u64 {
     seed.wrapping_mul(RANDOM_MULTIPLIER).wrapping_add(1)
