@@ -18,7 +18,7 @@ pub fn build_plan(keys: &[u64], from: u32, to: u32) -> Vec<Move> {
 
         if current_shard != next_shard {
             let new_move = Move{
-                key: key,
+                key,
                 from: current_shard,
                 to: next_shard,
             };
