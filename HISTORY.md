@@ -1,6 +1,6 @@
 # What I learned
 
-## 2026-11-29 ([code at end of day](https://github.com/frodsan/reshard/tree/7d98477f02125c9a74f5107fd690373539e2b36b))
+## 2026-11-29 ([changes](https://github.com/frodsan/reshard/tree/7d98477f02125c9a74f5107fd690373539e2b36b))
 
 - Variables are read-only unless declared with `let mut`.
 - `Vec<T>` is Ruby's `Array`: `vec![1, 2]`, `v.push(3)`, `v.len()`, and `for n in &v` to loop without giving up the vector.
