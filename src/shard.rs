@@ -31,24 +31,18 @@ fn to_random_fraction(seed: u64) -> f64 {
 }
 
 pub fn build_plan(keys: &[u64], from: u32, to: u32) -> Vec<Move> {
-    let mut moves = Vec::new();
+    keys.iter()
+        .filter_map(|&key| {
+            let current_shard = shard_for(key, from);
+            let next_shard = shard_for(key, to);
 
-    for &key in keys {
-        let current_shard = shard_for(key, from);
-        let next_shard = shard_for(key, to);
-
-        if current_shard != next_shard {
-            let new_move = Move {
+            (current_shard != next_shard).then_some(Move {
                 key,
                 from: current_shard,
                 to: next_shard,
-            };
-
-            moves.push(new_move);
-        }
-    }
-
-    moves
+            })
+        })
+        .collect()
 }
 
 #[cfg(test)]
