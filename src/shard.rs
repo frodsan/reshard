@@ -17,7 +17,7 @@ pub fn build_plan(keys: &[u64], from: u32, to: u32) -> Vec<Move> {
         let next_shard = shard_for(key, to);
 
         if current_shard != next_shard {
-            let new_move = Move{
+            let new_move = Move {
                 key,
                 from: current_shard,
                 to: next_shard,
@@ -59,9 +59,21 @@ mod tests {
         assert_eq!(
             plan,
             vec![
-                Move { key: 2, from: 0, to: 2 },
-                Move { key: 3, from: 1, to: 3 },
-                Move { key: 6, from: 0, to: 2 },
+                Move {
+                    key: 2,
+                    from: 0,
+                    to: 2
+                },
+                Move {
+                    key: 3,
+                    from: 1,
+                    to: 3
+                },
+                Move {
+                    key: 6,
+                    from: 0,
+                    to: 2
+                },
             ]
         );
     }
