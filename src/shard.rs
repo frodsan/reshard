@@ -5,8 +5,17 @@ pub struct Move {
     pub to: u32,
 }
 
-pub fn shard_for(key: u64, shard_count: u32) -> u32 {
-    (key % shard_count as u64) as u32
+pub fn shard_for(mut key: u64, shard_count: u32) -> u32 {
+    let mut b: i64 = -1;
+    let mut j: i64 = 0;
+
+    while j < shard_count as i64 {
+        b = j;
+        key = key.wrapping_mul(2862933555777941757).wrapping_add(1);
+        j = ((b + 1) as f64 * ((1i64 << 31) as f64 / ((key >> 33) + 1) as f64)) as i64;
+    }
+
+    b as u32
 }
 
 pub fn build_plan(keys: &[u64], from: u32, to: u32) -> Vec<Move> {
@@ -34,6 +43,10 @@ pub fn build_plan(keys: &[u64], from: u32, to: u32) -> Vec<Move> {
 mod tests {
     use super::*;
 
+    fn keys(count: u64) -> Vec<u64> {
+        (0..count).collect()
+    }
+
     #[test]
     fn shard_is_in_range() {
         for key in 0..100 {
@@ -48,33 +61,45 @@ mod tests {
 
     #[test]
     fn same_count_moves_nothing() {
-        let keys: Vec<u64> = (0..50).collect();
-        assert!(build_plan(&keys, 4, 4).is_empty());
+        assert!(build_plan(&keys(50), 4, 4).is_empty());
     }
 
     #[test]
-    fn doubling_moves_the_expected_keys() {
-        let keys = [1, 2, 3, 4, 5, 6];
-        let plan = build_plan(&keys, 2, 4);
-        assert_eq!(
-            plan,
-            vec![
-                Move {
-                    key: 2,
-                    from: 0,
-                    to: 2
-                },
-                Move {
-                    key: 3,
-                    from: 1,
-                    to: 3
-                },
-                Move {
-                    key: 6,
-                    from: 0,
-                    to: 2
-                },
-            ]
-        );
+    fn one_shard_holds_every_key() {
+        for key in 0..100 {
+            assert_eq!(shard_for(key, 1), 0);
+        }
+    }
+
+    #[test]
+    fn keys_spread_evenly() {
+        let mut counts = vec![0; 10];
+        for key in keys(10_000) {
+            counts[shard_for(key, 10) as usize] += 1;
+        }
+        for count in counts {
+            assert!((900..=1100).contains(&count), "uneven shard: {count} keys");
+        }
+    }
+
+    #[test]
+    fn adding_a_shard_moves_few_keys() {
+        let moved = build_plan(&keys(10_000), 10, 11).len();
+        assert!(moved < 1_500, "{moved} of 10000 keys moved");
+    }
+
+    #[test]
+    fn keys_only_move_to_new_shards() {
+        for m in build_plan(&keys(10_000), 4, 6) {
+            assert!(m.to >= 4, "key {} moved from {} to {}", m.key, m.from, m.to);
+        }
+    }
+
+    #[test]
+    fn known_values() {
+        assert_eq!(shard_for(0, 10), 0);
+        assert_eq!(shard_for(1, 10), 6);
+        assert_eq!(shard_for(42, 10), 2);
+        assert_eq!(shard_for(u64::MAX, 100), 92);
     }
 }
