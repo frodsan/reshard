@@ -18,8 +18,8 @@ A CLI that moves rows between SQLite shard files when the shard count changes. T
 
 ## HISTORY.md
 
-- One `## YYYY-MM-DD` heading per day, followed by one flat bullet list. No subtitles.
-- One short sentence per topic. Inline code is fine, no code blocks.
+- One `## YYYY-MM-DD` heading per day. Under it, group the bullets by topic with `###` subtitles in sentence case, like `### Collections` or `### Numbers`.
+- One short sentence per topic. Inline code is fine, no code blocks. A topic the owner wants explained in depth, like the sharding algorithm, can have a few sentences and a markdown table as an example.
 - The owner trims details, so keep only what they'd want to remember.
 - Put a `([changes](URL))` link after each date. The URL is a GitHub compare view from the last commit of the previous day to the last commit of this day: `https://github.com/frodsan/reshard/compare/OLD...NEW`. Find `OLD` with `git log --before=YYYY-MM-DD -1`.
 - Propose the bullets in chat before writing them.
