@@ -1,6 +1,6 @@
 # What I learned
 
-## 2026-11-29 ([changes](https://github.com/frodsan/reshard/tree/55ae571c398fc60bcabdfdbe4f2d7277bacb080e))
+## 2026-11-29 ([changes](https://github.com/frodsan/reshard/compare/bc936d8...55ae571))
 
 ### Variables and functions
 
