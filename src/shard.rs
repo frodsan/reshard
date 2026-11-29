@@ -11,11 +11,23 @@ pub fn shard_for(mut key: u64, shard_count: u32) -> u32 {
 
     while j < shard_count as i64 {
         b = j;
-        key = key.wrapping_mul(2862933555777941757).wrapping_add(1);
-        j = ((b + 1) as f64 * ((1i64 << 31) as f64 / ((key >> 33) + 1) as f64)) as i64;
+        key = next_random(key);
+        j = ((b + 1) as f64 / to_random_fraction(key)) as i64;
     }
 
     b as u32
+}
+
+const RANDOM_MULTIPLIER: u64 = 2862933555777941757;
+
+fn next_random(seed: u64) -> u64 {
+    seed.wrapping_mul(RANDOM_MULTIPLIER).wrapping_add(1)
+}
+
+const RANDOM_FRACTION_SCALE: f64 = (1u64 << 31) as f64;
+
+fn to_random_fraction(seed: u64) -> f64 {
+    ((seed >> 33) + 1) as f64 / RANDOM_FRACTION_SCALE
 }
 
 pub fn build_plan(keys: &[u64], from: u32, to: u32) -> Vec<Move> {
