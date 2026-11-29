@@ -45,5 +45,5 @@
 | 10  | 1        | 2        | ✓      | 2      | 2      |        |
 | 11  | 2        | 3        | ✓      | 2      | 2      |        |
 
-- Modulo moves 9 of the 12 keys, and some go from one old shard to another, like key 4 going from shard 1 to shard 0. Jump hash moves 2 keys, and both go to the new shard 3.
+- Modulo moves 9 of the 12 keys, and some go from one old shard to another, like key 4 going from shard 1 to shard 0. Jump hash moves 2 keys, and both go to shard 3, the new fourth shard.
 - With 10,000 keys, modulo moves 7,498 (75%) and jump hash moves 2,502 (25%). 25% is the minimum, because the new shard should hold a quarter of the keys.
