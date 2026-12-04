@@ -24,16 +24,29 @@ A CLI that moves rows between SQLite shard files when the shard count changes. T
 - Put a `([changes](URL))` link after each date. The URL is a GitHub compare view from the last commit of the previous day to the last commit of this day: `https://github.com/frodsan/reshard/compare/OLD...NEW`. Find `OLD` with `git log --before=YYYY-MM-DD -1`.
 - Propose the bullets in chat before writing them.
 
+## Goal
+
+At the end, `reshard` has four commands that read the same config file:
+
+- `plan` reads the real keys from the shard files and reports which rows move where.
+- `copy` copies each moving row to its new shard in batches, saves its progress after each batch so a rerun continues where it stopped, and copies shards in parallel. The old shards keep their rows.
+- `verify` checks that every row is in the shard `shard_for` says, and that copies match the originals.
+- `cutover` switches the config to the new shard count and deletes the moved rows from their old shards.
+
+The command names and flags are a sketch. Decide the real ones with the owner in each piece.
+
 ## Plan
 
-1. Modulo shard math. Done.
-2. Jump consistent hash. Done.
-3. Read the shard layout from TOML with `serde`, and handle errors with `Result`. Reject a shard count of 0, because `shard_for(key, 0)` returns `u32::MAX`.
-4. SQLite shards with `rusqlite`. Copy rows in batches and make the copy resumable.
-5. A `Shard` trait so storage can be swapped in tests.
-6. Copy shards in parallel with threads.
-7. Verify the copy and cut over.
-8. Optional: Postgres with `sqlx` and `tokio`.
+Each piece lists the Rust topics it teaches.
+
+1. Modulo shard math. Variables, `Vec`, slices, `as` casts. Done.
+2. Jump consistent hash. Integer overflow, wrapping math, iterators, closures. Done.
+3. Read the config from TOML with `serde`, and reject a shard count of 0, because `shard_for(key, 0)` returns `u32::MAX`. `Result`, `?`, `map_err`, derive macros, reading files.
+4. SQLite shards with `rusqlite`. Copy rows in batches and make the copy resumable. Ownership, borrowing, `Clone` and `Copy`, `Option`, error enums.
+5. A `Shard` trait so tests can use in-memory shards. Traits, generics, `impl Trait` and `dyn Trait`.
+6. Copy shards in parallel with threads. `std::thread`, `Send`, `Arc`, `Mutex`, channels.
+7. `verify` and `cutover`. Integration tests that use temporary files.
+8. Optional: Postgres with `sqlx` and `tokio`. `async` and `await`.
 
 ## Current state
 
